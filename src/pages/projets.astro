@@ -1,0 +1,26 @@
+---
+// Story technique 1.1 : liste des projets générée au build depuis src/data/projects.json
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import projects from '../data/projects.json';
+---
+
+<Layout title="Projets">
+	<h1>Projets</h1>
+	{
+		projects.length === 0 ? (
+			<p>Aucun projet à afficher pour le moment.</p>
+		) : (
+			<div class="project-list">
+				{projects.map((project) => (
+					<ProjectCard
+						titre={project.titre}
+						description={project.description}
+						technologies={project.technologies}
+						lien={project.lien}
+					/>
+				))}
+			</div>
+		)
+	}
+</Layout>

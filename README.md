@@ -1,0 +1,71 @@
+# Portfolio
+
+Site portfolio statique (Astro) + hébergement Netlify.
+
+Architecture, epics et découpage technique définis dans les documents de cadrage (non versionnés,
+voir la note en fin de fichier). Ce README documente ce qui a été mis en place pour démarrer
+le développement des user stories.
+
+## 🚀 Structure du projet
+
+```text
+/
+├── public/
+│   └── cv/               # CV téléchargeable (story 3.1) — voir public/cv/README.txt
+├── src/
+│   ├── components/
+│   │   └── ProjectCard.astro   # carte projet (stories 1.2 / 1.3)
+│   ├── data/
+│   │   └── projects.json       # source de données des projets (story 1.1)
+│   ├── layouts/
+│   │   └── Layout.astro        # layout commun + navigation
+│   └── pages/
+│       ├── index.astro         # accueil
+│       ├── projets.astro       # liste des projets (story 1.1)
+│       ├── a-propos.md         # bio en Markdown (story 2.1)
+│       ├── contact.astro       # formulaire de contact Netlify (story 4.1)
+│       └── merci.astro         # confirmation d'envoi du formulaire
+├── netlify.toml
+└── package.json
+```
+
+## Schéma `src/data/projects.json`
+
+Chaque entrée représente un projet affiché sur `/projets` :
+
+| Champ          | Type       | Obligatoire | Description                                  |
+| -------------- | ---------- | :---------: | --------------------------------------------- |
+| `id`           | string     | oui         | Identifiant unique du projet                  |
+| `titre`        | string     | oui         | Titre affiché                                 |
+| `description`  | string     | non         | Description courte                            |
+| `technologies` | string[]   | non         | Liste des technologies utilisées              |
+| `lien`         | string URL | non         | Lien vers le dépôt/site du projet (nouvel onglet) |
+
+Pour ajouter un projet : ajouter une entrée dans `src/data/projects.json`, puis rebuild/redéployer.
+
+## CV téléchargeable
+
+Voir [`public/cv/README.txt`](public/cv/README.txt) : déposer le fichier sous
+`public/cv/cv.pdf` (nom fixe attendu par le lien de téléchargement).
+
+## Formulaire de contact
+
+Géré nativement par **Netlify Forms** (`data-netlify="true"` sur le formulaire de
+`src/pages/contact.astro`), avec un champ honeypot anti-spam. Aucun service tiers requis
+tant que l'hébergement Netlify est conservé (voir point bloquant tranché : hébergeur = Netlify).
+
+## 🧞 Commandes
+
+| Commande           | Action                                        |
+| ------------------ | ---------------------------------------------- |
+| `npm install`       | Installe les dépendances                       |
+| `npm run dev`        | Démarre le serveur local sur `localhost:4321` |
+| `npm run build`      | Build de production dans `./dist/`            |
+| `npm run preview`    | Prévisualise le build en local                |
+
+## Documents de cadrage
+
+Le cahier des charges, la maquette et le découpage en stories techniques sont dans le
+dossier `Claude output/` (exclu du dépôt Git via `.gitignore` — ce sont des notes de
+travail, pas du code source à versionner). S'y référer pour le détail des user stories,
+des epics et des points d'attention avant de développer chaque story.

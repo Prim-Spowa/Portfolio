@@ -1,0 +1,40 @@
+---
+// Story technique 4.1 : formulaire de contact via Netlify Forms (hébergeur retenu).
+// - data-netlify="true" + champ caché form-name : requis par Netlify pour détecter le formulaire au build.
+// - champ "bot-field" caché : honeypot anti-spam (point d'attention de la story).
+// - validation HTML native (required) : validation côté client minimale.
+// - reCAPTCHA Netlify (data-netlify-recaptcha) à activer si le honeypot ne suffit pas.
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Contact">
+	<h1>Contact</h1>
+	<form
+		name="contact"
+		method="POST"
+		action="/merci"
+		data-netlify="true"
+		netlify-honeypot="bot-field"
+	>
+		<input type="hidden" name="form-name" value="contact" />
+		<p class="hidden" aria-hidden="true">
+			<label>Ne pas remplir : <input name="bot-field" /></label>
+		</p>
+
+		<label for="name">Nom</label>
+		<input type="text" id="name" name="name" required />
+
+		<label for="email">Email</label>
+		<input type="email" id="email" name="email" required />
+
+		<label for="message">Message</label>
+		<textarea id="message" name="message" required></textarea>
+
+		<p class="legal">
+			Les informations transmises via ce formulaire sont utilisées uniquement pour répondre à votre
+			message et ne sont partagées avec aucun tiers.
+		</p>
+
+		<button type="submit">Envoyer</button>
+	</form>
+</Layout>

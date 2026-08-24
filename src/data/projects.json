@@ -1,0 +1,9 @@
+[
+	{
+		"id": "exemple-projet",
+		"titre": "Exemple de projet",
+		"description": "Description courte du projet : le contexte, l'objectif et le résultat.",
+		"technologies": ["Astro", "TypeScript"],
+		"lien": "https://github.com/exemple/exemple-projet"
+	}
+]
