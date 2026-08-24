@@ -73,6 +73,14 @@ Géré nativement par **Netlify Forms** (`data-netlify="true"` sur le formulaire
 `src/pages/contact.astro`), avec un champ honeypot anti-spam. Aucun service tiers requis
 tant que l'hébergement Netlify est conservé (voir point bloquant tranché : hébergeur = Netlify).
 
+Validation des champs obligatoires (nom, email, message) : la logique est isolée dans
+[`src/scripts/contact-validation.js`](src/scripts/contact-validation.js) (pure, sans DOM) pour
+être testable unitairement, et réutilisée côté client dans `contact.astro` pour afficher les
+erreurs de façon accessible (message par champ, `role="alert"`, `aria-invalid`, focus sur le
+premier champ en erreur) plutôt que de laisser les bulles de validation natives du navigateur.
+L'attribut `required`/`type="email"` HTML reste en place comme filet de sécurité si JS est
+désactivé (soumission Netlify Forms toujours possible dans ce cas).
+
 ## 🧞 Commandes
 
 | Commande           | Action                                        |
@@ -81,6 +89,7 @@ tant que l'hébergement Netlify est conservé (voir point bloquant tranché : h�
 | `npm run dev`        | Démarre le serveur local sur `localhost:4321` |
 | `npm run build`      | Build de production dans `./dist/`            |
 | `npm run preview`    | Prévisualise le build en local                |
+| `npm test`            | Lance les tests unitaires (Node test runner)  |
 
 ## Documents de cadrage
 
