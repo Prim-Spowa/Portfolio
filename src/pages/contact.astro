@@ -2,7 +2,9 @@
 // Story technique 4.1 : formulaire de contact via Netlify Forms (hébergeur retenu).
 // - data-netlify="true" + champ caché form-name : requis par Netlify pour détecter le formulaire au build.
 // - champ "bot-field" caché : honeypot anti-spam (point d'attention de la story).
-// - validation HTML native (required) : validation côté client minimale.
+// - validation HTML native (required, type="email") conservée comme filet de sécurité (JS désactivé,
+//   soumission directe possible) + validation JS custom pour un affichage d'erreurs accessible et
+//   cohérent avec le design system (au lieu des bulles de validation natives du navigateur).
 import Layout from '../layouts/Layout.astro';
 ---
 
@@ -19,6 +21,8 @@ import Layout from '../layouts/Layout.astro';
 				action="/merci"
 				data-netlify="true"
 				netlify-honeypot="bot-field"
+				novalidate
+				id="contact-form"
 			>
 				<input type="hidden" name="form-name" value="contact" />
 				<p class="hidden" aria-hidden="true">
@@ -27,17 +31,20 @@ import Layout from '../layouts/Layout.astro';
 
 				<div class="field">
 					<label for="name">Nom</label>
-					<input type="text" id="name" name="name" placeholder="Votre nom" required />
+					<input type="text" id="name" name="name" placeholder="Votre nom" required aria-describedby="name-error" />
+					<p class="error-message" id="name-error" role="alert" hidden></p>
 				</div>
 
 				<div class="field">
 					<label for="email">Email</label>
-					<input type="email" id="email" name="email" placeholder="vous@exemple.com" required />
+					<input type="email" id="email" name="email" placeholder="vous@exemple.com" required aria-describedby="email-error" />
+					<p class="error-message" id="email-error" role="alert" hidden></p>
 				</div>
 
 				<div class="field">
 					<label for="message">Message</label>
-					<textarea id="message" name="message" placeholder="Votre message" required></textarea>
+					<textarea id="message" name="message" placeholder="Votre message" required aria-describedby="message-error"></textarea>
+					<p class="error-message" id="message-error" role="alert" hidden></p>
 				</div>
 
 				<p class="legal">
@@ -50,3 +57,46 @@ import Layout from '../layouts/Layout.astro';
 		</div>
 	</section>
 </Layout>
+
+<script>
+	// Validation côté client : réutilise la même logique que les tests unitaires
+	// (src/scripts/contact-validation.js) pour rester cohérent entre le comportement
+	// testé et le comportement réel du formulaire.
+	import { validateContactForm } from '../scripts/contact-validation.js';
+
+	const form = document.getElementById('contact-form');
+	if (form instanceof HTMLFormElement) {
+		const fieldNames = /** @type {const} */ (['name', 'email', 'message']);
+
+		form.addEventListener('submit', (event) => {
+			const data = Object.fromEntries(fieldNames.map((field) => [field, (form.elements.namedItem(field))?.value ?? '']));
+			const { valid, errors } = validateContactForm(data);
+
+			for (const field of fieldNames) {
+				const input = form.elements.namedItem(field);
+				const errorEl = document.getElementById(`${field}-error`);
+				if (!(input instanceof HTMLElement) || !errorEl) continue;
+
+				const message = errors[field];
+				if (message) {
+					errorEl.textContent = message;
+					errorEl.hidden = false;
+					input.setAttribute('aria-invalid', 'true');
+				} else {
+					errorEl.textContent = '';
+					errorEl.hidden = true;
+					input.removeAttribute('aria-invalid');
+				}
+			}
+
+			if (!valid) {
+				event.preventDefault();
+				// Place le focus sur le premier champ en erreur pour l'accessibilité clavier/lecteur d'écran.
+				const firstInvalid = fieldNames.find((field) => errors[field]);
+				if (firstInvalid) {
+					form.elements.namedItem(firstInvalid)?.focus();
+				}
+			}
+		});
+	}
+</script>
