@@ -1,0 +1,35 @@
+---
+// Story technique 2.1 : page "À propos", contenu bio édité en Markdown
+// (src/content/bio/index.md), rendu dans le format "dossier" de la maquette.
+import Layout from '../layouts/Layout.astro';
+import { getEntry, render } from 'astro:content';
+import { site } from '../data/site';
+
+const entry = await getEntry('bio', 'index');
+const { Content } = await render(entry);
+---
+
+<Layout title="À propos">
+	<section>
+		<div class="wrap">
+			<p class="eyebrow">Dossier — 02</p>
+			<h2 class="section-title">À propos</h2>
+			<div class="dossier">
+				<div class="dossier-tab">Fiche personnelle</div>
+				<div class="dossier-body">
+					<h3>{site.nom}</h3>
+					<Content />
+					{
+						(entry.data.localisation || entry.data.disponibilite) && (
+							<div class="meta-line">
+								{entry.data.localisation && <>Localisation — {entry.data.localisation}</>}
+								{entry.data.localisation && entry.data.disponibilite && ' · '}
+								{entry.data.disponibilite && <>Disponibilité — {entry.data.disponibilite}</>}
+							</div>
+						)
+					}
+				</div>
+			</div>
+		</div>
+	</section>
+</Layout>

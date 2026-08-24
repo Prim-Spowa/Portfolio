@@ -1,10 +1,48 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import projects from '../data/projects.json';
+
+const categories = [...new Set(projects.map((p: { categorie?: string }) => p.categorie).filter(Boolean))];
 ---
 
 <Layout title="Accueil">
-	<h1>Portfolio</h1>
-	<p>Bienvenue. Retrouvez mes <a href="/projets">projets</a>, ma <a href="/a-propos">présentation</a>
-		et un moyen de me <a href="/contact">contacter</a>.</p>
-	<a href="/cv/cv.pdf" download>Télécharger mon CV</a>
+	<section class="hero">
+		<div class="wrap hero-inner">
+			<div>
+				<span class="stamp">Dossier consultable</span>
+				<h1 class="title">Un relevé <em>vivant</em><br />de mes contributions</h1>
+				<p class="lede">
+					Portfolio personnel — projets open source, missions professionnelles et projets
+					persos, consignés au même endroit pour recruteurs, clients et communauté.
+				</p>
+				<div class="cta-row">
+					<a class="btn primary" href="/projets">Consulter les projets</a>
+					<a class="btn ghost" href="/cv/cv.pdf" download>Télécharger le CV</a>
+				</div>
+			</div>
+			<div class="ledger-card">
+				<div class="row"><span>Entrées</span><span>{projects.length} projet{projects.length > 1 ? 's' : ''}</span></div>
+				<div class="row"><span>Catégories</span><span>{categories.length > 0 ? categories.join(' · ') : '—'}</span></div>
+				<div class="row"><span>Statut</span><span>À jour</span></div>
+				<div class="row"><span>Contact</span><span>Ouvert</span></div>
+			</div>
+		</div>
+	</section>
+
+	<div class="perf"></div>
+
+	<section id="cv">
+		<div class="wrap">
+			<p class="eyebrow">Réquisition — 03</p>
+			<h2 class="section-title">CV</h2>
+			<div class="slip">
+				<div>
+					<span class="label">Document</span>
+					<h3>CV</h3>
+					<p>Voir <a href="/cv/README.txt">public/cv/README.txt</a> pour la procédure de mise à jour.</p>
+				</div>
+				<a class="btn primary" href="/cv/cv.pdf" download>Télécharger le PDF</a>
+			</div>
+		</div>
+	</section>
 </Layout>

@@ -14,20 +14,39 @@ le développement des user stories.
 │   └── cv/               # CV téléchargeable (story 3.1) — voir public/cv/README.txt
 ├── src/
 │   ├── components/
-│   │   └── ProjectCard.astro   # carte projet (stories 1.2 / 1.3)
+│   │   └── ProjectCard.astro   # carte "catalogue" projet (stories 1.2 / 1.3)
+│   ├── content/
+│   │   └── bio/index.md        # bio en Markdown (story 2.1), édité indépendamment du template
+│   ├── content.config.ts       # déclaration de la collection "bio" (content layer Astro)
 │   ├── data/
-│   │   └── projects.json       # source de données des projets (story 1.1)
+│   │   ├── projects.json       # source de données des projets (story 1.1)
+│   │   └── site.ts             # nom / tagline réutilisés dans le header et la page à propos
 │   ├── layouts/
-│   │   └── Layout.astro        # layout commun + navigation
+│   │   └── Layout.astro        # layout commun + navigation + import du CSS global
+│   ├── styles/
+│   │   └── global.css          # design system extrait de la maquette (voir ci-dessous)
 │   └── pages/
 │       ├── index.astro         # accueil
 │       ├── projets.astro       # liste des projets (story 1.1)
-│       ├── a-propos.md         # bio en Markdown (story 2.1)
+│       ├── a-propos.astro      # page "dossier" (story 2.1)
 │       ├── contact.astro       # formulaire de contact Netlify (story 4.1)
 │       └── merci.astro         # confirmation d'envoi du formulaire
 ├── netlify.toml
 └── package.json
 ```
+
+## Design system (CSS)
+
+Le CSS de [`Claude output/maquette-portfolio.html`](<Claude output/maquette-portfolio.html>) a été
+extrait dans [`src/styles/global.css`](src/styles/global.css) (variables de couleurs, typographies
+Fraunces/IBM Plex, composants `.card`, `.catalog`, `.dossier`, `.slip`, `.dispatch`, `.btn`,
+etc.). Il est importé une seule fois dans [`src/layouts/Layout.astro`](src/layouts/Layout.astro)
+et s'applique donc à toutes les pages.
+
+Pour une nouvelle story qui a besoin d'un nouveau composant visuel : réutiliser les classes déjà
+définies dans `global.css` si elles correspondent (ex. `.card` pour une nouvelle liste, `.field`
+pour un nouveau champ de formulaire) avant d'en ajouter de nouvelles, pour rester cohérent avec la
+maquette.
 
 ## Schéma `src/data/projects.json`
 

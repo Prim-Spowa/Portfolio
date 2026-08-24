@@ -6,21 +6,28 @@ import projects from '../data/projects.json';
 ---
 
 <Layout title="Projets">
-	<h1>Projets</h1>
-	{
-		projects.length === 0 ? (
-			<p>Aucun projet à afficher pour le moment.</p>
-		) : (
-			<div class="project-list">
-				{projects.map((project) => (
-					<ProjectCard
-						titre={project.titre}
-						description={project.description}
-						technologies={project.technologies}
-						lien={project.lien}
-					/>
-				))}
-			</div>
-		)
-	}
+	<section>
+		<div class="wrap">
+			<p class="eyebrow">Index — 01</p>
+			<h2 class="section-title">Projets</h2>
+			{
+				projects.length === 0 ? (
+					<p>Aucun projet à afficher pour le moment.</p>
+				) : (
+					<div class="catalog">
+						{projects.map((project, index) => (
+							<ProjectCard
+								numero={index + 1}
+								titre={project.titre}
+								description={project.description}
+								technologies={project.technologies}
+								lien={project.lien}
+								categorie={project.categorie}
+							/>
+						))}
+					</div>
+				)
+			}
+		</div>
+	</section>
 </Layout>

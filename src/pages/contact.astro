@@ -3,38 +3,50 @@
 // - data-netlify="true" + champ caché form-name : requis par Netlify pour détecter le formulaire au build.
 // - champ "bot-field" caché : honeypot anti-spam (point d'attention de la story).
 // - validation HTML native (required) : validation côté client minimale.
-// - reCAPTCHA Netlify (data-netlify-recaptcha) à activer si le honeypot ne suffit pas.
 import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Contact">
-	<h1>Contact</h1>
-	<form
-		name="contact"
-		method="POST"
-		action="/merci"
-		data-netlify="true"
-		netlify-honeypot="bot-field"
-	>
-		<input type="hidden" name="form-name" value="contact" />
-		<p class="hidden" aria-hidden="true">
-			<label>Ne pas remplir : <input name="bot-field" /></label>
-		</p>
+	<section>
+		<div class="wrap">
+			<p class="eyebrow">Dépêche — 04</p>
+			<h2 class="section-title">Contact</h2>
 
-		<label for="name">Nom</label>
-		<input type="text" id="name" name="name" required />
+			<form
+				class="dispatch"
+				name="contact"
+				method="POST"
+				action="/merci"
+				data-netlify="true"
+				netlify-honeypot="bot-field"
+			>
+				<input type="hidden" name="form-name" value="contact" />
+				<p class="hidden" aria-hidden="true">
+					<label>Ne pas remplir : <input name="bot-field" /></label>
+				</p>
 
-		<label for="email">Email</label>
-		<input type="email" id="email" name="email" required />
+				<div class="field">
+					<label for="name">Nom</label>
+					<input type="text" id="name" name="name" placeholder="Votre nom" required />
+				</div>
 
-		<label for="message">Message</label>
-		<textarea id="message" name="message" required></textarea>
+				<div class="field">
+					<label for="email">Email</label>
+					<input type="email" id="email" name="email" placeholder="vous@exemple.com" required />
+				</div>
 
-		<p class="legal">
-			Les informations transmises via ce formulaire sont utilisées uniquement pour répondre à votre
-			message et ne sont partagées avec aucun tiers.
-		</p>
+				<div class="field">
+					<label for="message">Message</label>
+					<textarea id="message" name="message" placeholder="Votre message" required></textarea>
+				</div>
 
-		<button type="submit">Envoyer</button>
-	</form>
+				<p class="legal">
+					Les informations transmises via ce formulaire sont utilisées uniquement pour répondre
+					à votre message et ne sont partagées avec aucun tiers.
+				</p>
+
+				<button class="btn primary" type="submit">Envoyer</button>
+			</form>
+		</div>
+	</section>
 </Layout>
