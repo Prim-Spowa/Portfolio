@@ -8,7 +8,11 @@ interface Props {
 	title: string;
 }
 const { title } = Astro.props;
-const currentPath = new URL(Astro.request.url).pathname;
+// En génération statique, l'URL de la page porte un slash final (ex. "/a-propos/")
+// alors que les href de nav n'en ont pas ("/a-propos") : on normalise avant comparaison,
+// sans quoi aria-current ne se déclenche jamais (bug observé au build).
+const rawPath = new URL(Astro.request.url).pathname;
+const currentPath = rawPath !== '/' && rawPath.endsWith('/') ? rawPath.slice(0, -1) : rawPath;
 ---
 
 <!doctype html>
