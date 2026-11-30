@@ -11,7 +11,7 @@ le développement des user stories.
 ```text
 /
 ├── public/
-│   └── cv/               # CV téléchargeable (story 3.1) — voir public/cv/README.txt
+│   └── cv/               # CV téléchargeable (story 3.1) — cv.pdf
 ├── src/
 │   ├── components/
 │   │   └── ProjectCard.astro   # carte "catalogue" projet (stories 1.2 / 1.3)
@@ -64,8 +64,7 @@ Pour ajouter un projet : ajouter une entrée dans `src/data/projects.json`, puis
 
 ## CV téléchargeable
 
-Voir [`public/cv/README.txt`](public/cv/README.txt) : déposer le fichier sous
-`public/cv/cv.pdf` (nom fixe attendu par le lien de téléchargement).
+Le fichier `public/cv/cv.pdf` (nom fixe attendu par le lien de téléchargement) est remplacé à chaque mise à jour du CV, puis le site est redéployé.
 
 ## Formulaire de contact
 
