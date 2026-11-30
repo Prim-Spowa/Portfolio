@@ -1,10 +1,82 @@
 [
 	{
-		"id": "exemple-projet",
-		"titre": "Exemple de projet",
-		"description": "Description courte du projet : le contexte, l'objectif et le résultat.",
-		"technologies": ["Astro", "TypeScript"],
-		"lien": "https://github.com/exemple/exemple-projet",
+		"id": "secu-echo",
+		"titre": "Secu-Echo",
+		"description": "GitHub Action qui contrôle la sécurité d'un dépôt à chaque push et PR (secrets, dépendances vulnérables, code Angular / Spring, workflows) et lui attribue une note de A à F.",
+		"technologies": ["TypeScript", "GitHub Actions", "OSV.dev", "Vitest"],
+		"lien": "https://github.com/Prim-Spowa/Secu-Echo",
+		"categorie": "OSS"
+	},
+	{
+		"id": "voxtrait",
+		"titre": "Voxtrait",
+		"description": "Site de doublage amateur (fandub) pour parcourir des extraits de films, séries et dessins animés FR/US/JP et les redoubler.",
+		"technologies": ["Next.js", "React", "Prisma", "PostgreSQL", "Playwright"],
+		"lien": "https://github.com/Prim-Spowa/Voxtrait",
+		"categorie": "Perso"
+	},
+	{
+		"id": "repolaunch",
+		"titre": "RepoLaunch",
+		"description": "Application Windows qui relie un compte GitHub, liste ses dépôts et lance n'importe quel projet en un clic (clone, dépendances, build, Docker, démarrage).",
+		"technologies": ["Electron", "Angular", "TypeScript", "Vitest"],
+		"lien": "https://github.com/Prim-Spowa/repolaunch",
+		"categorie": "Perso"
+	},
+	{
+		"id": "mcp-gen",
+		"titre": "mcp-gen",
+		"description": "CLI qui génère des serveurs MCP en TypeScript à partir d'un besoin en langage naturel ou d'une spec OpenAPI, puis les valide automatiquement (build, tests, démarrage).",
+		"technologies": ["TypeScript", "Node.js", "MCP", "Claude API"],
+		"lien": "https://github.com/Prim-Spowa/mcp-gen",
+		"categorie": "OSS"
+	},
+	{
+		"id": "pratlas",
+		"titre": "PRAtlas",
+		"description": "GitHub Action qui dresse la carte de risque d'une pull request Angular / Spring Boot côté tests (fichiers non couverts, tests à relancer, tests manquants).",
+		"technologies": ["TypeScript", "GitHub Actions", "Angular", "Spring Boot"],
+		"lien": "https://github.com/Prim-Spowa/PRAtlas",
+		"categorie": "OSS"
+	},
+	{
+		"id": "specreview",
+		"titre": "SpecReview",
+		"description": "Skill Claude Code et CLI qui font relire un cahier des charges ou des user stories par des agents sans contexte (ambiguïtés, cas limites, critères non testables).",
+		"technologies": ["Claude Code", "TypeScript", "Node.js"],
+		"lien": "https://github.com/Prim-Spowa/specreview",
+		"categorie": "OSS"
+	},
+	{
+		"id": "flakeradar",
+		"titre": "FlakeRadar",
+		"description": "CLI et GitHub Action qui détectent les tests instables (flaky) Cypress, Jasmine et JUnit en relançant la suite et en comparant les résultats.",
+		"technologies": ["TypeScript", "GitHub Actions", "Cypress", "Jasmine", "JUnit"],
+		"lien": "https://github.com/Prim-Spowa/FlakeRadar",
+		"categorie": "OSS"
+	},
+	{
+		"id": "tokenscope",
+		"titre": "TokenScope",
+		"description": "CLI qui mesure et réduit la consommation de tokens de Claude Code sur les projets Angular / Spring (build, tests, logs).",
+		"technologies": ["TypeScript", "Node.js", "Claude Code"],
+		"lien": "https://github.com/Prim-Spowa/tokenscope",
+		"categorie": "OSS"
+	},
+	{
+		"id": "agentgate",
+		"titre": "AgentGate",
+		"description": "GitHub Action qui bloque la fusion des PR écrites par des agents de code quand les tests (Jasmine, Cypress, JUnit 5) ne prouvent pas le changement.",
+		"technologies": ["TypeScript", "GitHub Actions", "Jasmine", "Cypress", "JUnit 5"],
+		"lien": "https://github.com/Prim-Spowa/agentgate",
+		"categorie": "OSS"
+	},
+	{
+		"id": "testpilot-local",
+		"titre": "TestPilot local",
+		"description": "CLI qui génère et répare des tests Jasmine, Cypress et JUnit 5 pour Angular / Spring Boot avec un modèle local (Ollama), sans que le code quitte la machine.",
+		"technologies": ["TypeScript", "Ollama", "Jasmine", "Cypress", "JUnit 5"],
+		"lien": "https://github.com/Prim-Spowa/testpilot-local",
 		"categorie": "OSS"
 	}
 ]
