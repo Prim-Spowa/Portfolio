@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="Logo Portfolio" width="96" height="96">
+</p>
+
 # Portfolio
 
 Site portfolio statique (Astro) + hébergement Netlify.
