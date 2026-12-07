@@ -254,6 +254,15 @@ h2.section-title {
 	font-weight: 500;
 	font-size: 19px;
 	margin: 0 0 8px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.card .logo {
+	flex: none;
+	width: 32px;
+	height: 32px;
+	border-radius: 7px;
 }
 .card p.desc {
 	font-size: 14px;
