@@ -7,20 +7,16 @@ interface Props {
 	technologies?: string[];
 	lien?: string;
 	categorie?: string;
-	logo?: string;
 	numero: number;
 }
-const { titre, description, technologies, lien, categorie, logo, numero } = Astro.props;
+const { titre, description, technologies, lien, categorie, numero } = Astro.props;
 const serial = `N° ${String(numero).padStart(3, '0')}${categorie ? ` / ${categorie}` : ''}`;
 ---
 
 <article class="card">
 	{categorie && <span class="kind">{categorie}</span>}
 	<span class="serial">{serial}</span>
-	<h3>
-		{logo && <img class="logo" src={logo} alt="" width="32" height="32" loading="lazy" />}
-		<span>{titre}</span>
-	</h3>
+	<h3>{titre}</h3>
 	{description && <p class="desc">{description}</p>}
 	{
 		technologies && technologies.length > 0 && (
