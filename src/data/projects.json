@@ -99,5 +99,19 @@
 		"description": "Application de recette client : le client valide chaque point d'une livraison (capture et commentaire) et obtient un procès-verbal daté en PDF (Angular, Spring Boot, PostgreSQL)",
 		"technologies": ["Java", "angular", "cypress", "freelance", "group-products-and-sites", "pdf", "postgresql", "spring-boot", "website"],
 		"lien": "https://github.com/Prim-Spowa/FeuVert"
+	},
+	{
+		"id": "crauto",
+		"titre": "CRAuto",
+		"description": "Compte rendu d'activité mensuel d'un freelance à partir de l'historique Git : brouillon par jour et par ticket, correction, export PDF (Spring Boot, Angular, PostgreSQL)",
+		"technologies": ["Java", "angular", "freelance", "group-products-and-sites", "java", "jgit", "postgresql", "spring-boot", "website"],
+		"lien": "https://github.com/Prim-Spowa/CRAuto"
+	},
+	{
+		"id": "skillbench",
+		"titre": "SkillBench",
+		"description": "Banc d'essai pour les skills Claude Code : cas de test en YAML, rejeu à chaque modification et détection des régressions entre deux versions (TypeScript, Jasmine)",
+		"technologies": ["TypeScript", "claude-code", "cli", "group-claude-tooling", "nodejs", "skills", "testing", "typescript"],
+		"lien": "https://github.com/Prim-Spowa/SkillBench"
 	}
 ]
