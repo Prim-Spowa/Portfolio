@@ -83,35 +83,40 @@
 		"id": "claudios",
 		"titre": "Claudios",
 		"description": "Logiciel Windows pour créer et lancer des workflows qui enchaînent les projets Prim-Spowa et Claude Code",
-		"technologies": ["TypeScript", "angular", "claude-code", "electron", "group-dev-tools", "typescript", "windows", "workflow"],
-		"lien": "https://github.com/Prim-Spowa/Claudios"
+		"technologies": ["TypeScript", "Angular", "Electron", "Claude Code"],
+		"lien": "https://github.com/Prim-Spowa/Claudios",
+		"categorie": "Perso"
 	},
 	{
 		"id": "vigiescripts",
 		"titre": "VigieScripts",
 		"description": "Service de surveillance des scripts tiers d'un site : inventaire quotidien, alertes sur nouveau domaine ou code modifié, CSP et rapport mensuel (Spring Boot, Playwright, Angular)",
-		"technologies": ["Java", "angular", "group-products-and-sites", "java", "monitoring", "playwright", "postgresql", "security", "spring-boot"],
-		"lien": "https://github.com/Prim-Spowa/VigieScripts"
+		"technologies": ["Java", "Spring Boot", "Angular", "PostgreSQL", "Playwright"],
+		"lien": "https://github.com/Prim-Spowa/VigieScripts",
+		"categorie": "Produit"
 	},
 	{
 		"id": "feuvert",
 		"titre": "FeuVert",
 		"description": "Application de recette client : le client valide chaque point d'une livraison (capture et commentaire) et obtient un procès-verbal daté en PDF (Angular, Spring Boot, PostgreSQL)",
-		"technologies": ["Java", "angular", "cypress", "freelance", "group-products-and-sites", "pdf", "postgresql", "spring-boot", "website"],
-		"lien": "https://github.com/Prim-Spowa/FeuVert"
+		"technologies": ["Java", "Spring Boot", "Angular", "PostgreSQL", "Cypress"],
+		"lien": "https://github.com/Prim-Spowa/FeuVert",
+		"categorie": "Produit"
 	},
 	{
 		"id": "crauto",
 		"titre": "CRAuto",
 		"description": "Compte rendu d'activité mensuel d'un freelance à partir de l'historique Git : brouillon par jour et par ticket, correction, export PDF (Spring Boot, Angular, PostgreSQL)",
-		"technologies": ["Java", "angular", "freelance", "group-products-and-sites", "java", "jgit", "postgresql", "spring-boot", "website"],
-		"lien": "https://github.com/Prim-Spowa/CRAuto"
+		"technologies": ["Java", "Spring Boot", "Angular", "PostgreSQL", "JGit"],
+		"lien": "https://github.com/Prim-Spowa/CRAuto",
+		"categorie": "Produit"
 	},
 	{
 		"id": "skillbench",
 		"titre": "SkillBench",
 		"description": "Banc d'essai pour les skills Claude Code : cas de test en YAML, rejeu à chaque modification et détection des régressions entre deux versions (TypeScript, Jasmine)",
-		"technologies": ["TypeScript", "claude-code", "cli", "group-claude-tooling", "nodejs", "skills", "testing", "typescript"],
-		"lien": "https://github.com/Prim-Spowa/SkillBench"
+		"technologies": ["TypeScript", "Node.js", "Claude Code", "Jasmine"],
+		"lien": "https://github.com/Prim-Spowa/SkillBench",
+		"categorie": "OSS"
 	}
 ]
