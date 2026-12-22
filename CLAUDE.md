@@ -1,22 +1,15 @@
-## Development
+## Développement
 
-When starting the dev server, use background mode:
+Site Angular (prérendu statique, GSAP pour les animations), hébergé sur Netlify.
 
 ```
-astro dev --background
+npm install
+npm run dev          # ng serve sur http://localhost:4200
+npm run build        # prérendu statique -> dist/portfolio/browser
+npm test             # tests unitaires (Vitest via ng test)
 ```
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+Pas d'accès à Google Fonts (sandbox, CI sans réseau) : `npx ng build --configuration=offline`
+désactive seulement l'inlining des polices.
 
-## Documentation
-
-Full documentation: https://docs.astro.build
-
-Consult these guides before working on related tasks:
-
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+Documentation : https://angular.dev

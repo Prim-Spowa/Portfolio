@@ -1,7 +1,7 @@
 # build output
 dist/
-# generated types
-.astro/
+.angular/
+# cache Angular
 
 # dependencies
 node_modules/

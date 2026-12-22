@@ -1,0 +1,26 @@
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="progress" aria-hidden="true"><div class="progress-bar" #progress></div></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" routerLink="/" aria-label="Accueil — {{ site.nom }}">
+      <app-seal [size]="44" />
+      <span class="brand-text">{{ site.nom }}<small>{{ site.tagline }}</small></span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a routerLink="/projets" routerLinkActive="active" ariaCurrentWhenActive="page">Projets</a></li>
+        <li><a routerLink="/a-propos" routerLinkActive="active" ariaCurrentWhenActive="page">À propos</a></li>
+        <li><a routerLink="/contact" routerLinkActive="active" ariaCurrentWhenActive="page">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+  <router-outlet />
+</main>
+
+<footer>
+  <p>&copy; {{ year }} {{ site.nom }}</p>
+</footer>

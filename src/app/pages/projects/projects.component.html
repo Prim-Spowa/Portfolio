@@ -1,0 +1,24 @@
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Index — 01</p>
+    <h1 class="section-title">Projets</h1>
+
+    <div class="folder-tabs" role="group" aria-label="Filtrer par catégorie">
+      @for (cat of categories; track cat) {
+        <button type="button" class="folder-tab" [class.active]="filter() === cat" [attr.aria-pressed]="filter() === cat" (click)="filter.set(cat)">
+          {{ cat }} <span class="count">{{ countOf(cat) }}</span>
+        </button>
+      }
+    </div>
+
+    @if (visible().length === 0) {
+      <p>Aucun projet à afficher pour le moment.</p>
+    } @else {
+      <div class="catalog tray">
+        @for (it of visible(); track it.project.id) {
+          <app-project-card animate.enter="fiche-in" [project]="it.project" [numero]="it.numero" />
+        }
+      </div>
+    }
+  </div>
+</section>

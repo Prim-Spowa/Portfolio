@@ -1,0 +1,43 @@
+<article class="fiche" [class.flipped]="flipped()">
+  <div class="fiche-inner">
+    <div class="card face front" [attr.inert]="flipped() ? '' : null">
+      @if (project().categorie) {
+        <span class="kind">{{ project().categorie }}</span>
+      }
+      <span class="serial">{{ serial() }}</span>
+      <h3>{{ project().titre }}</h3>
+      @if (project().description) {
+        <p class="desc clamp">{{ project().description }}</p>
+      }
+      @if (project().technologies?.length) {
+        <div class="tags">
+          @for (tech of project().technologies; track tech) {
+            <span class="tag">{{ tech }}</span>
+          }
+        </div>
+      }
+      <button type="button" class="flip-btn" (click)="toggle()" [attr.aria-label]="'Ouvrir la fiche de ' + project().titre">
+        Ouvrir la fiche <span aria-hidden="true">↻</span>
+      </button>
+    </div>
+
+    <div class="card face back" [attr.inert]="flipped() ? null : ''">
+      <span class="serial">{{ serial() }} · fiche technique</span>
+      <h3>{{ project().titre }}</h3>
+      @if (project().description) {
+        <p class="desc">{{ project().description }}</p>
+      }
+      @if (project().technologies?.length) {
+        <p class="stack"><strong>Stack</strong> {{ project().technologies!.join(' · ') }}</p>
+      }
+      <div class="back-actions">
+        @if (project().lien) {
+          <a class="link" [href]="project().lien" target="_blank" rel="noopener noreferrer">→ Voir le projet</a>
+        }
+        <button type="button" class="flip-btn" (click)="toggle()" [attr.aria-label]="'Refermer la fiche de ' + project().titre">
+          Refermer <span aria-hidden="true">↺</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</article>

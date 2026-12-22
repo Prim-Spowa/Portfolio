@@ -1,0 +1,58 @@
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="stamp">Dossier consultable</span>
+      <p class="kicker">{{ site.nom }} — {{ site.role }}</p>
+      <h1 class="title">
+        <span class="line"><span>Un relevé <em>vivant</em></span></span>
+        <span class="line"><span>de mes contributions</span></span>
+      </h1>
+      <p class="lede">
+        Portfolio personnel — projets open source, missions professionnelles et projets persos,
+        consignés au même endroit pour recruteurs, clients et communauté.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" routerLink="/projets">Consulter les projets</a>
+        <a class="btn ghost" href="/cv/cv.pdf" download>Télécharger le CV</a>
+      </div>
+    </div>
+    <div class="ledger-card">
+      <div class="row"><span>Entrées</span><span><span #count>{{ total }}</span> projets</span></div>
+      <div class="row"><span>Catégories</span><span>{{ categories || '—' }}</span></div>
+      <div class="row"><span>Statut</span><span>À jour</span></div>
+      <div class="row"><span>Contact</span><span>Ouvert</span></div>
+    </div>
+  </div>
+</section>
+
+<app-perf-strip />
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow" appReveal>Dernières entrées — 01</p>
+    <h2 class="section-title" appReveal>Fiches récentes</h2>
+    <div class="catalog">
+      @for (p of recent; track p.id; let i = $index) {
+        <app-project-card [project]="p" [numero]="i + 1" [appReveal]="i * 0.12" />
+      }
+    </div>
+    <p class="more" appReveal><a class="link" routerLink="/projets">→ Tout le classeur ({{ total }} projets)</a></p>
+  </div>
+</section>
+
+<app-perf-strip [flip]="true" />
+
+<section id="cv" class="alt">
+  <div class="wrap">
+    <p class="eyebrow" appReveal>Réquisition — 03</p>
+    <h2 class="section-title" appReveal>CV</h2>
+    <div class="slip" appReveal>
+      <div>
+        <span class="label">Document</span>
+        <h3>CV — {{ site.nom }}</h3>
+        <p>{{ site.role }} — {{ site.employeur }}.</p>
+      </div>
+      <a class="btn primary" href="/cv/cv.pdf" download>Télécharger le PDF</a>
+    </div>
+  </div>
+</section>
