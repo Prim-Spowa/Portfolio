@@ -1,0 +1,68 @@
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Dossier — 02</p>
+    <h1 class="section-title">À propos</h1>
+
+    <div class="dossier" appReveal>
+      <div class="dossier-tabs" role="tablist" aria-label="Sections du dossier" aria-orientation="vertical" (keydown)="onKey($event)">
+        @for (t of tabs; track t.id) {
+          <button
+            type="button"
+            role="tab"
+            class="dossier-tab"
+            [id]="'tab-' + t.id"
+            [class.active]="active() === t.id"
+            [attr.aria-selected]="active() === t.id"
+            [attr.aria-controls]="'panel-' + t.id"
+            [tabindex]="active() === t.id ? 0 : -1"
+            (click)="active.set(t.id)"
+          >{{ t.label }}</button>
+        }
+      </div>
+
+      <div class="dossier-body" role="tabpanel" [id]="'panel-' + active()" [attr.aria-labelledby]="'tab-' + active()">
+        @switch (active()) {
+          @case ('fiche') {
+            <div animate.enter="panel-in">
+              <h2>{{ site.nom }}</h2>
+              @for (p of site.bio; track $index) {
+                <p>{{ p }}</p>
+              }
+              <div class="meta-line">
+                Localisation — {{ site.localisation }} · Disponibilité — {{ site.disponibilite }} ·
+                <a [href]="site.github" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </div>
+          }
+          @case ('parcours') {
+            <ol class="timeline" animate.enter="panel-in">
+              @for (e of site.parcours; track e.titre) {
+                <li>
+                  <span class="when">{{ e.periode }}</span>
+                  <h3>{{ e.titre }}</h3>
+                  <ul>
+                    @for (pt of e.points; track pt) {
+                      <li>{{ pt }}</li>
+                    }
+                  </ul>
+                </li>
+              }
+            </ol>
+          }
+          @case ('competences') {
+            <dl class="skills" animate.enter="panel-in">
+              @for (c of site.competences; track c.domaine) {
+                <dt>{{ c.domaine }}</dt>
+                <dd>
+                  @for (v of c.valeurs; track v) {
+                    <span class="tag">{{ v }}</span>
+                  }
+                </dd>
+              }
+            </dl>
+          }
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,3 +1,12 @@
 [build]
   command = "npm run build"
-  publish = "dist"
+  publish = "dist/portfolio/browser"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Pages prérendues : toute URL inconnue est servie en 404 par l'application (route « ** » = page « Fiche introuvable »).
+[[redirects]]
+  from = "/*"
+  to = "/index.csr.html"
+  status = 404
